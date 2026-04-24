@@ -1,5 +1,5 @@
 FROM node:20-alpine
-RUN npm install -g @modelcontextprotocol/server-github
+RUN npm install -g @modelcontextprotocol/server-github mcp-proxy
 ENV PORT=8080
 EXPOSE 8080
-CMD ["npx", "@modelcontextprotocol/server-github", "--port", "8080", "--transport", "sse"]
+CMD ["mcp-proxy", "--port", "8080", "--", "npx", "@modelcontextprotocol/server-github"]
